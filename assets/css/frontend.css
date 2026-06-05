@@ -1,0 +1,347 @@
+/* WooCommerce Category Filter — Frontend base styles.
+   All visual styling (colors/fonts/spacing) is rendered dynamically and
+   inlined in <head>. This file holds layout/reset rules that must always
+   apply regardless of user settings. */
+
+.wcf-filter {
+	box-sizing: border-box;
+}
+.wcf-filter * {
+	box-sizing: inherit;
+}
+.wcf-filter .wcf-list,
+.wcf-filter .wcf-children {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.wcf-filter .wcf-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	text-decoration: none;
+	cursor: pointer;
+}
+.wcf-filter .wcf-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.wcf-filter .wcf-count {
+	flex: 0 0 auto;
+}
+.wcf-filter .wcf-thumb {
+	flex: 0 0 auto;
+}
+.wcf-filter .wcf-checkbox {
+	flex: 0 0 auto;
+	margin: 0;
+}
+.wcf-filter .wcf-empty {
+	margin: 0;
+	font-style: italic;
+	opacity: 0.7;
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile toggle / collapsible dropdown
+   The toggle bar is hidden on desktop; the panel is always visible there.
+   On small screens the toggle appears and the panel collapses into a dropdown.
+   --------------------------------------------------------------------------- */
+.wcf-filter .wcf-mobile-toggle {
+	display: none; /* hidden on desktop */
+	width: 100%;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	cursor: pointer;
+	font: inherit;
+	text-align: left;
+	background: transparent;
+	border: 1px solid currentColor;
+	border-radius: 6px;
+	padding: 10px 14px;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.wcf-filter .wcf-mobile-toggle-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.wcf-filter .wcf-mobile-toggle-icon {
+	flex: 0 0 auto;
+	width: 9px;
+	height: 9px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	transform-origin: center;
+	transition: transform 0.2s ease;
+	margin-top: -3px;
+}
+.wcf-filter.is-open .wcf-mobile-toggle-icon {
+	transform: rotate(-135deg);
+	margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+	/* The toggle becomes the visible control; the original title hides. */
+	.wcf-filter .wcf-mobile-toggle {
+		display: flex;
+	}
+	.wcf-filter .wcf-title {
+		display: none;
+	}
+
+	/* Collapse the panel by default; reveal it when the filter is open. */
+	.wcf-filter .wcf-panel {
+		display: none;
+		margin-top: 8px;
+	}
+	.wcf-filter.is-open .wcf-panel {
+		display: block;
+		animation: wcf-drop 0.18s ease;
+	}
+
+	/* Give every mode a comfortable, tappable layout inside the dropdown. */
+	.wcf-filter .wcf-panel .wcf-link {
+		padding-top: 10px;
+		padding-bottom: 10px;
+	}
+	/* Buttons still wrap, but stretch a little wider for easier tapping. */
+	.wcf-filter.wcf-mode-buttons .wcf-panel .wcf-list {
+		flex-direction: column;
+	}
+	.wcf-filter.wcf-mode-buttons .wcf-panel .wcf-item {
+		width: 100%;
+	}
+}
+
+@keyframes wcf-drop {
+	from { opacity: 0; transform: translateY(-4px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Loading state */
+.wcf-filter.is-loading {
+	position: relative;
+}
+.wcf-products-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 40px;
+	opacity: 0.7;
+}
+.wcf-spinner {
+	width: 24px;
+	height: 24px;
+	border: 3px solid rgba(0, 0, 0, 0.1);
+	border-top-color: rgba(0, 0, 0, 0.5);
+	border-radius: 50%;
+	animation: wcf-spin 0.8s linear infinite;
+	margin-right: 12px;
+}
+@keyframes wcf-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* ---------------------------------------------------------------------------
+   Live product search
+   --------------------------------------------------------------------------- */
+.wcf-search {
+	position: relative;
+	box-sizing: border-box;
+}
+.wcf-search * {
+	box-sizing: inherit;
+}
+.wcf-search-box {
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+}
+.wcf-search-input {
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 0;
+}
+.wcf-search-btn {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	font: inherit;
+	-webkit-appearance: none;
+	appearance: none;
+}
+/* Magnifier icon (pure CSS) */
+.wcf-search-btn-icon {
+	position: relative;
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+}
+.wcf-search-btn-icon::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 11px;
+	height: 11px;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+}
+.wcf-search-btn-icon::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: -1px;
+	width: 2px;
+	height: 7px;
+	background: currentColor;
+	border-radius: 1px;
+	transform: rotate(-45deg);
+}
+
+/* Results dropdown */
+.wcf-search-results {
+	display: none;
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(100% + 6px);
+	z-index: 60;
+	max-height: 360px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+.wcf-search-results.is-visible {
+	display: block;
+}
+.wcf-search-results-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.wcf-search-link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	text-decoration: none;
+}
+.wcf-search-thumb {
+	flex: 0 0 auto;
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+.wcf-search-thumb--empty {
+	background: rgba(0, 0, 0, 0.06);
+}
+.wcf-search-info {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+.wcf-search-title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.wcf-search-price {
+	font-size: 0.85em;
+	opacity: 0.85;
+}
+.wcf-search-empty {
+	margin: 0;
+	padding: 12px;
+	font-style: italic;
+	opacity: 0.7;
+}
+.wcf-search.is-loading .wcf-search-input {
+	opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+	/* Collapsed: show only the icon button. Tapping it opens the input. */
+	.wcf-search .wcf-search-box {
+		display: inline-flex;
+	}
+	.wcf-search.is-open .wcf-search-box {
+		display: flex;
+		width: 100%;
+	}
+	.wcf-search .wcf-search-input {
+		display: none;
+	}
+	.wcf-search.is-open .wcf-search-input {
+		display: block;
+		flex: 1 1 auto;
+		width: 100%;
+	}
+
+	/* Results on mobile: show only the product name. */
+	.wcf-search-results .wcf-search-thumb,
+	.wcf-search-results .wcf-search-price {
+		display: none;
+	}
+	.wcf-search-results .wcf-search-link {
+		padding-top: 12px;
+		padding-bottom: 12px;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Header search variant (desktop)
+   A compact, inline search intended for the site header. The auto-injected
+   bar (.wcf-header-search-bar) is shown on desktop only; on mobile it is
+   hidden so it never crowds small screens.
+   --------------------------------------------------------------------------- */
+.wcf-header-search-bar {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px 16px;
+}
+.wcf-header-search-inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* Compact, fixed-width search sitting inside a header. */
+.wcf-search--header {
+	width: 100%;
+	max-width: 360px;
+}
+.wcf-search--header .wcf-search-results {
+	/* Keep the results panel aligned to the compact box. */
+	min-width: 260px;
+}
+
+/* The auto-injected header bar is a desktop-only convenience. */
+@media (max-width: 768px) {
+	.wcf-header-search-bar {
+		display: none;
+	}
+}
+
+/* On desktop the header variant never collapses to an icon-only state. */
+@media (min-width: 769px) {
+	.wcf-search--header .wcf-search-box {
+		display: flex;
+	}
+	.wcf-search--header .wcf-search-input {
+		display: block;
+	}
+}
